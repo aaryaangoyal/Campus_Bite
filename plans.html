@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Box and Plans | CampusBite</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600&display=swap"><meta name="claude:viewport-fit-sides" content="cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+/* Layout: sticky-free multi-page site. White ground, forest-green ink, butter-yellow accent, mint tints, hand-drawn snack illustrations. */
+:root{
+ /* palette: #6A994E green, #A7C957 lime, #F2E8CF cream, #F4A261 sand-orange, #8D6A4B brown; darker shades derived for text and dark bands */
+ --ink:#2E2218; --forest:#36592A; --leaf:#6A994E; --leaf-text:#4B7536; --lime:#A7C957; --brown:#8D6A4B;
+ --mint:#F2E8CF; --mint2:#DDE8B6;
+ --butter:#F4A261; --butter-deep:#E68F47; --butter-tint:#FBE6D0;
+ --muted:#5B4A3A; --line:#E3D8BB; --white:#FFFFFF;
+ --display:'Bricolage Grotesque','Space Grotesk',Inter,system-ui,sans-serif; --body:Inter,system-ui,sans-serif;
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.6 var(--body)}
+h1,h2,h3,h4{font-family:var(--display);margin:0;color:var(--forest);text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--forest)}
+svg{display:block}
+.wrap{max-width:1160px;margin:0 auto;padding-block:88px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.wrap.tight{padding-block:56px}
+.narrow{max-width:860px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;font-weight:700}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:700}
+h3{font-size:22px;line-height:1.2;font-weight:600}
+.eyebrow{font:600 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--leaf-text);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--butter-deep)}
+.lead{font-size:19px;color:var(--muted);max-width:520px}
+.row{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.row>*{min-width:0}
+.col{flex:1 1 340px;display:flex;flex-direction:column;gap:18px}
+.grid{display:grid;gap:22px;align-items:stretch}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 28px;border-radius:999px;font:600 16px var(--body);text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--butter);color:var(--ink)}
+.btn.primary:hover{background:var(--butter-deep)}
+.btn.dark{background:var(--forest);color:var(--white)}
+.btn.ghost{border-color:var(--forest);color:var(--forest)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+
+/* top bar + nav */
+.topbar{background:var(--forest);color:rgba(255,255,255,.88);font-size:14px;text-align:center}
+.topbar div{padding:9px 20px}
+.topbar b{color:var(--butter)}
+nav.wrap{padding-block:16px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:700 26px var(--display);color:var(--forest);text-decoration:none;letter-spacing:-.02em}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--forest);display:grid;place-items:center}
+.links{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:center;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--ink);padding:10px 0}
+.links a:hover{color:var(--leaf)}
+.links a.cur{color:var(--forest);font-weight:600;box-shadow:inset 0 -3px 0 var(--butter-deep)}
+.links a.btn{min-height:44px;padding:9px 22px;box-shadow:none;color:var(--ink)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--mint) 0,var(--white) 100%)}
+.hero .wrap{padding-block:56px 96px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--butter) 62%);padding:0 4px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:10px;font-size:14px;color:var(--muted)}
+.proof span{display:flex;align-items:center;gap:8px}
+.proof svg{color:var(--leaf)}
+.art{position:relative;background:var(--mint2);border-radius:36px;padding:28px}
+.art .chip{position:absolute;background:var(--white);border-radius:14px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(13,43,31,.14);display:flex;align-items:center;gap:8px;color:var(--ink)}
+.art .chip.y{background:var(--butter)}
+
+/* strip */
+.strip{border-block:1px solid var(--line);background:var(--white)}
+.strip .wrap{padding-block:28px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.fact{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--forest)}
+.fact small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--mint);display:grid;place-items:center;color:var(--forest)}
+.ico.y{background:var(--butter-tint)}
+
+/* snack cards */
+.snack{border:1.5px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:14px;background:var(--white);transition:border-color .15s,transform .15s}
+.snack:hover{border-color:var(--leaf);transform:translateY(-3px)}
+.snack .pic{border-radius:18px;background:var(--mint);display:grid;place-items:center;padding:14px}
+.snack:nth-child(even) .pic{background:var(--butter-tint)}
+.snack p{color:var(--muted);font-size:15px}
+
+/* dark band */
+.dark{background:var(--forest);color:rgba(255,255,255,.86)}
+.dark h2,.dark h3{color:var(--white)}
+.dark .eyebrow{color:var(--butter)}
+.stat{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.stat b{font:700 clamp(44px,5vw,60px)/1 var(--display);color:var(--butter)}
+
+/* steps */
+.step{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;background:var(--mint);position:relative}
+.step .n{position:absolute;top:18px;right:22px;font:700 14px var(--display);color:var(--leaf);letter-spacing:.06em}
+.step p{color:var(--muted);font-size:15px}
+
+/* plans */
+.plan{align-self:stretch;border-radius:28px;padding:34px;display:flex;flex-direction:column;gap:16px;border:2px solid var(--line);background:var(--white)}
+.plan.pro{background:var(--forest);border-color:var(--forest);color:rgba(255,255,255,.86)}
+.plan.pro h3{color:var(--white)}
+.plan .tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--butter);color:var(--ink);padding:6px 12px;border-radius:999px}
+.plan .price{font:700 64px/1 var(--display);color:var(--forest)}
+.plan.pro .price{color:var(--butter)}
+.plan .price small{font:500 16px var(--body);color:var(--muted)}
+.plan.pro .price small{color:rgba(255,255,255,.72)}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.plan li svg{flex:none;margin-top:3px;color:var(--leaf)}
+.plan.pro li svg{color:var(--butter)}
+
+/* picker */
+.picker{background:var(--mint);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:18px}
+.seg{display:flex;flex-wrap:wrap;gap:10px}
+.seg button{min-height:46px;padding:10px 22px;border-radius:999px;font:600 15px var(--body);cursor:pointer;background:var(--white);color:var(--forest);border:2px solid var(--mint2)}
+.seg button[aria-pressed="true"]{background:var(--forest);color:var(--white);border-color:var(--forest)}
+.summary{background:var(--white);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.summary .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.summary .name{font:600 22px var(--display);color:var(--forest)}
+.summary .price{font:700 40px var(--display);color:var(--forest)}
+.summary .note{color:var(--muted);font-size:15px}
+.summary .foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+/* table */
+.tablebox{position:relative;width:100%;max-width:100%;min-width:0;overflow-x:auto;border:1.5px solid var(--line);border-radius:24px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;font-weight:600;color:var(--forest)}
+thead th{font:600 14px var(--body);color:var(--muted);background:var(--mint)}
+th.us,td.us{background:var(--butter-tint);color:var(--ink);font-weight:700}
+thead th.us{background:var(--butter)}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--leaf)}.no{color:#B4503A}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* quote / persona */
+.persona{background:var(--butter-tint);border-radius:32px;padding:40px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.persona>*{min-width:0}
+.avatar{flex:none;width:96px;height:96px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font:700 40px var(--display);color:var(--forest)}
+.quote{flex:1 1 320px;font:600 clamp(22px,3vw,30px)/1.25 var(--display);color:var(--forest);letter-spacing:-.01em;text-wrap:balance}
+.quote small{display:block;margin-top:14px;font:500 15px var(--body);color:var(--muted);letter-spacing:0}
+
+/* faq */
+details{border:1.5px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:12px;background:var(--white)}
+details[open]{border-color:var(--leaf);background:var(--mint)}
+summary{cursor:pointer;font:600 18px var(--display);color:var(--forest);display:flex;justify-content:space-between;gap:16px;list-style:none;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--butter);display:grid;place-items:center;font:600 20px/1 var(--body);color:var(--ink)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:12px;color:var(--muted)}
+
+/* team */
+.person{border:1.5px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px;background:var(--white)}
+.person .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:700 24px var(--display);color:var(--forest);background:var(--mint2);margin-bottom:10px}
+.person:nth-child(even) .av{background:var(--butter)}.person:nth-child(3n) .av{background:var(--lime)}
+.person small{font:700 12px var(--body);letter-spacing:.12em;color:var(--leaf-text)}
+.person b{font:600 22px var(--display);color:var(--forest)}
+.person span{color:var(--muted);font-size:15px}
+
+/* page head */
+.pagehead{background:var(--mint)}
+.pagehead .wrap{padding-block:60px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.pagehead .t{display:flex;flex-direction:column;gap:14px;flex:1 1 380px;min-width:0}
+.pagehead h1{font-size:clamp(36px,5vw,60px)}
+.crumb{font-size:14px;color:var(--muted)}
+.crumb a{color:var(--muted)}
+
+/* cta */
+.cta{background:var(--forest);color:rgba(255,255,255,.86);position:relative;overflow:hidden}
+.cta h2{color:var(--white)}
+.cta .wrap{padding-block:80px}
+.mail{display:inline-flex;background:var(--white);color:var(--forest);border-radius:16px;padding:16px 22px;font-weight:600;font-size:18px;overflow-wrap:anywhere;user-select:all}
+.sub{color:rgba(255,255,255,.72);font-size:14px}
+
+/* footer */
+footer{background:var(--ink);color:rgba(255,255,255,.74);font-size:15px}
+footer .wrap{padding-block:56px 32px;display:flex;flex-wrap:wrap;gap:40px 64px;justify-content:space-between}
+footer .brand{flex:1 1 260px;display:flex;flex-direction:column;gap:12px}
+footer .brand b{font:700 24px var(--display);color:var(--white)}
+footer .cols{display:flex;flex-wrap:wrap;gap:32px 64px}
+footer h4{font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--butter);margin-bottom:12px}
+footer a{display:block;color:rgba(255,255,255,.74);text-decoration:none;padding:5px 0}
+footer a:hover{color:var(--white)}
+.legal{color:rgba(255,255,255,.6);border-top:1px solid rgba(255,255,255,.12);padding-block:20px 28px;font-size:13px;color:rgba(255,255,255,.55)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.snack{transition:none}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-makhana" viewBox="0 0 120 120"><g fill="#FFF8E6" stroke="#E3D2A0" stroke-width="3"><circle cx="40" cy="44" r="22"/><circle cx="80" cy="38" r="19"/><circle cx="62" cy="80" r="24"/><circle cx="24" cy="84" r="16"/><circle cx="98" cy="80" r="17"/></g><g fill="#EBD9A6"><circle cx="34" cy="38" r="4"/><circle cx="74" cy="33" r="3.5"/><circle cx="56" cy="74" r="4.5"/></g></symbol>
+<symbol id="s-puffs" viewBox="0 0 120 120"><g fill="#F3BE5A" stroke="#D99A2E" stroke-width="2.5"><circle cx="36" cy="40" r="15"/><circle cx="70" cy="34" r="13"/><circle cx="96" cy="52" r="14"/><circle cx="52" cy="70" r="16"/><circle cx="86" cy="86" r="14"/><circle cx="24" cy="86" r="13"/></g><g fill="#D99A2E"><circle cx="32" cy="36" r="2.5"/><circle cx="48" cy="66" r="2.5"/><circle cx="82" cy="82" r="2.5"/><circle cx="68" cy="30" r="2"/></g></symbol>
+<symbol id="s-crisps" viewBox="0 0 120 120"><g stroke-width="2.5"><g transform="rotate(-24 44 46)"><ellipse cx="44" cy="46" rx="32" ry="19" fill="#8BCB8F" stroke="#4FAE6A"/><path d="M16 46h56" stroke="#4FAE6A" fill="none"/></g><g transform="rotate(18 78 84)"><ellipse cx="78" cy="84" rx="28" ry="17" fill="#F6D55C" stroke="#E0B72C"/><path d="M52 84h52" stroke="#E0B72C" fill="none"/></g><g transform="rotate(8 30 92)"><ellipse cx="30" cy="94" rx="20" ry="12" fill="#5DB874" stroke="#3E9A58"/></g></g></symbol>
+<symbol id="s-bar" viewBox="0 0 120 120"><g transform="rotate(-18 60 60)"><rect x="12" y="34" width="96" height="52" rx="14" fill="#7A4E33"/><rect x="12" y="34" width="96" height="16" rx="8" fill="#8F5F40"/><g fill="#F6D55C"><circle cx="30" cy="68" r="4"/><circle cx="52" cy="72" r="3.5"/><circle cx="74" cy="66" r="4"/><circle cx="92" cy="72" r="3.5"/><circle cx="44" cy="58" r="3"/><circle cx="82" cy="56" r="3"/></g></g></symbol>
+</defs></svg><div class="topbar"><div><b>Pilot open:</b> 4 weeks, 1 campus, 50 subscribers. <a href="#join" style="color:#fff">Get a spot</a></div></div><header><nav class="wrap"><a class="logo" href="index.html"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="stroke:var(--butter)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15zM5 19l8-8"/></svg></span>CampusBite</a><div class="links"><a href="index.html">Home</a><a href="plans.html" class="cur" aria-current="page">Box & plans</a><a href="how.html">How it works</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a class="btn primary" href="#join">Join the pilot</a></div></nav></header><main><section class="pagehead"><div class="wrap"><div class="t"><div class="crumb"><a href="index.html">Home</a> / Box &amp; plans</div><h1>The box and plans</h1><p class="lead">FSSAI-safe snacks with protein and fibre, in a box that costs less than a canteen meal.</p></div></div></section><section class="wrap" style="display:flex;flex-direction:column;gap:40px"><div class="grid g2"><div class="plan "><h3>Basic</h3><div class="price">₹49<small> / box</small></div><p>Everyday healthy snacking at a student price.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Weekly or monthly delivery</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Choose your flavours</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Pause anytime</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Sugarcane-bagasse eco pack</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Delivered to your hostel gate</span></li></ul><a class="btn dark" href="#join">Join the pilot</a></div><div class="plan pro"><span class="tag">More protein</span><h3>High-Protein</h3><div class="price">₹99<small> / box</small></div><p>More protein for gym days and long study nights.</p><ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Everything in Basic</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>More protein in every box</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>Protein and fibre focus</span></li></ul><a class="btn primary" href="#join">Join the pilot</a></div></div></section><section style="background:var(--mint)"><div class="wrap row"><div class="col"><div class="eyebrow">Build your box</div><h2>Pick a plan and how often.</h2><p class="lead">Choose Basic or High-Protein, then weekly or monthly. You can pause anytime.</p></div><div class="col picker" id="picker"><div class="seg" role="group" aria-label="Plan"><button type="button" data-plan="basic" aria-pressed="true">Basic · ₹49</button><button type="button" data-plan="protein" aria-pressed="false">High-Protein · ₹99</button></div><div class="seg" role="group" aria-label="Delivery"><button type="button" data-freq="weekly" aria-pressed="true">Weekly</button><button type="button" data-freq="monthly" aria-pressed="false">Monthly</button></div><div class="summary" aria-live="polite"><div class="top"><span class="name" id="pName">Basic box</span><span class="price" id="pPrice">₹49</span></div><div class="note" id="pNote">Everyday healthy snacking at a student price.</div><div class="foot"><span id="pFreq">Delivered weekly</span> · Pause anytime · Sugarcane-bagasse pack</div></div></div></div></section><section class="wrap" style="display:flex;flex-direction:column;gap:40px"><div style="display:flex;flex-direction:column;gap:14px;max-width:620px"><div class="eyebrow">What is in the box</div><h2>Four snacks, picked for students.</h2></div><div class="grid g4"><div class="snack"><div class="pic"><svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><use href="#s-makhana" x="0" y="0" width="120" height="120"/></svg></div><h3>Makhana</h3><p>Light, crunchy and easy to carry to class.</p></div><div class="snack"><div class="pic"><svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><use href="#s-puffs" x="0" y="0" width="120" height="120"/></svg></div><h3>Millet puffs</h3><p>A fibre-rich swap for the usual packet chips.</p></div><div class="snack"><div class="pic"><svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><use href="#s-crisps" x="0" y="0" width="120" height="120"/></svg></div><h3>Veg crisps</h3><p>The salty crunch, made from vegetables.</p></div><div class="snack"><div class="pic"><svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><use href="#s-bar" x="0" y="0" width="120" height="120"/></svg></div><h3>Protein bars</h3><p>For gym days and long study nights.</p></div></div></section><section id="join" class="cta"><div class="wrap row" style="justify-content:space-between">
+<div class="col" style="gap:14px"><div class="eyebrow" style="color:var(--butter)">Pilot</div><h2>Be one of our first 50 subscribers.</h2><p class="lead" style="color:rgba(255,255,255,.86)">Four weeks on one campus. Tell us your hostel and we will get you a box.</p></div>
+<div class="col" style="gap:12px;align-items:flex-start"><span class="sub">Email us to get a spot</span><div class="mail">[YOUR EMAIL]</div></div>
+</div></section></main><footer><div class="wrap"><div class="brand"><b>CampusBite</b><p style="max-width:300px">Healthy. Tasty. Affordable. Snack boxes from ₹49, delivered to your hostel gate.</p></div>
+<div class="cols"><div><h4>Explore</h4><a href="plans.html">Box &amp; plans</a><a href="how.html">How it works</a><a href="faq.html">FAQ</a><a href="about.html">About</a></div>
+<div><h4>Plans</h4><a href="plans.html">Basic · ₹49</a><a href="plans.html">High-Protein · ₹99</a></div></div></div>
+<div class="wrap legal" style="padding-block:20px 28px">© 2026 CampusBite. Made for students.</div></footer><script>(function(){var P={basic:['Basic box','₹49','Everyday healthy snacking at a student price.'],protein:['High-Protein box','₹99','More protein for gym days and long study nights.']};var plan='basic',freq='weekly';function paint(){document.getElementById('pName').textContent=P[plan][0];document.getElementById('pPrice').textContent=P[plan][1];document.getElementById('pNote').textContent=P[plan][2];document.getElementById('pFreq').textContent=freq==='weekly'?'Delivered weekly':'Delivered monthly';document.querySelectorAll('[data-plan]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.plan===plan)});document.querySelectorAll('[data-freq]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.freq===freq)})}document.getElementById('picker').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.plan)plan=b.dataset.plan;if(b.dataset.freq)freq=b.dataset.freq;paint()})})();</script></body></html>
